@@ -1,0 +1,10 @@
+tau,test_loss,under_cost,over_cost,model_path,daily_csv
+0.5,6.647286453151941,5.045937193302145,1.6013492051502713,c:\Users\Flow_Young\Desktop\srtp工程\JEO\DeepSets\outputs\models\tau_0.50.pth,c:\Users\Flow_Young\Desktop\srtp工程\JEO\DeepSets\outputs\test_results\jeo_daily_cost_tau_0.50.csv
+0.55,6.727422638129712,4.949088020514966,1.7783346723142706,c:\Users\Flow_Young\Desktop\srtp工程\JEO\DeepSets\outputs\models\tau_0.55.pth,c:\Users\Flow_Young\Desktop\srtp工程\JEO\DeepSets\outputs\test_results\jeo_daily_cost_tau_0.55.csv
+0.6,6.013746071337464,3.245776638425794,2.7679694644233535,c:\Users\Flow_Young\Desktop\srtp工程\JEO\DeepSets\outputs\models\tau_0.60.pth,c:\Users\Flow_Young\Desktop\srtp工程\JEO\DeepSets\outputs\test_results\jeo_daily_cost_tau_0.60.csv
+0.65,5.84396879571929,3.0751581352547817,2.7688107169477125,c:\Users\Flow_Young\Desktop\srtp工程\JEO\DeepSets\outputs\models\tau_0.65.pth,c:\Users\Flow_Young\Desktop\srtp工程\JEO\DeepSets\outputs\test_results\jeo_daily_cost_tau_0.65.csv
+0.7,5.620322479571487,2.519444602831938,3.100877861726908,c:\Users\Flow_Young\Desktop\srtp工程\JEO\DeepSets\outputs\models\tau_0.70.pth,c:\Users\Flow_Young\Desktop\srtp工程\JEO\DeepSets\outputs\test_results\jeo_daily_cost_tau_0.70.csv
+0.75,5.070692666450938,1.9812450313805938,3.0894476398268247,c:\Users\Flow_Young\Desktop\srtp工程\JEO\DeepSets\outputs\models\tau_0.75.pth,c:\Users\Flow_Young\Desktop\srtp工程\JEO\DeepSets\outputs\test_results\jeo_daily_cost_tau_0.75.csv
+0.8,4.596810289749183,1.8979689422391002,2.69884130306672,c:\Users\Flow_Young\Desktop\srtp工程\JEO\DeepSets\outputs\models\tau_0.80.pth,c:\Users\Flow_Young\Desktop\srtp工程\JEO\DeepSets\outputs\test_results\jeo_daily_cost_tau_0.80.csv
+0.85,3.8902322336325326,0.8640945287342381,3.0261377206169757,c:\Users\Flow_Young\Desktop\srtp工程\JEO\DeepSets\outputs\models\tau_0.85.pth,c:\Users\Flow_Young\Desktop\srtp工程\JEO\DeepSets\outputs\test_results\jeo_daily_cost_tau_0.85.csv
+0.9,2.9647570334170523,0.8604020076499616,2.104355037955572,c:\Users\Flow_Young\Desktop\srtp工程\JEO\DeepSets\outputs\models\tau_0.90.pth,c:\Users\Flow_Young\Desktop\srtp工程\JEO\DeepSets\outputs\test_results\jeo_daily_cost_tau_0.90.csv

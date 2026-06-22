@@ -1,0 +1,10 @@
+tau,phi_hidden,hidden_dim,rho_hidden,pooling,loss_type,lr,batch_size,val_loss,csv
+0.5,"[128, 64]",128,"[32, 16]",sum_sqrt_n,smooth,0.0005,16,5.48208402282563,c:\Users\Flow_Young\Desktop\srtp工程\JEO\DeepSets\experiments\grid_results\grid_results_tau_0.5.csv
+0.55,"[128, 128]",64,"[32, 16]",sum_sqrt_n,smooth,0.0005,16,5.66446281546977,c:\Users\Flow_Young\Desktop\srtp工程\JEO\DeepSets\experiments\grid_results\grid_results_tau_0.55.csv
+0.6,"[64, 64]",128,"[64, 32]",sum_sqrt_n,smooth,0.0005,8,5.516294490638657,c:\Users\Flow_Young\Desktop\srtp工程\JEO\DeepSets\experiments\grid_results\grid_results_tau_0.6.csv
+0.65,"[128, 64]",64,"[32, 16]",sum_sqrt_n,smooth,0.001,8,5.383275513032182,c:\Users\Flow_Young\Desktop\srtp工程\JEO\DeepSets\experiments\grid_results\grid_results_tau_0.65.csv
+0.7,"[128, 128]",128,"[64, 32]",sum_sqrt_n,smooth,0.0005,16,5.089196591828,c:\Users\Flow_Young\Desktop\srtp工程\JEO\DeepSets\experiments\grid_results\grid_results_tau_0.7.csv
+0.75,"[128, 64]",64,"[32, 16]",sum_sqrt_n,smooth,0.0005,8,4.681078925061581,c:\Users\Flow_Young\Desktop\srtp工程\JEO\DeepSets\experiments\grid_results\grid_results_tau_0.75.csv
+0.8,"[128, 128]",128,"[64, 32]",sum_sqrt_n,smooth,0.001,16,4.1474446016757645,c:\Users\Flow_Young\Desktop\srtp工程\JEO\DeepSets\experiments\grid_results\grid_results_tau_0.8.csv
+0.85,"[128, 128]",64,"[64, 32]",sum_sqrt_n,smooth,0.0005,16,3.4505261746212024,c:\Users\Flow_Young\Desktop\srtp工程\JEO\DeepSets\experiments\grid_results\grid_results_tau_0.85.csv
+0.9,"[128, 128]",128,"[64, 32]",sum_sqrt_n,smooth,0.0005,8,2.6118240071766414,c:\Users\Flow_Young\Desktop\srtp工程\JEO\DeepSets\experiments\grid_results\grid_results_tau_0.9.csv

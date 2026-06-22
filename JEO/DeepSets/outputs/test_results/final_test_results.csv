@@ -1,0 +1,4 @@
+tau,test_loss,under_cost,over_cost,model_path
+0.5,6.1711432036021705,3.9828192575316774,2.1883238961274487,c:\Users\Flow_Young\Desktop\srtp工程\JEO\DeepSets\outputs\models\tau_0.50.pth
+0.75,5.173926638843413,2.3776624256238676,2.796264251271388,c:\Users\Flow_Young\Desktop\srtp工程\JEO\DeepSets\outputs\models\tau_0.75.pth
+0.9,3.012037918157411,1.069511753662566,1.9425261716295656,c:\Users\Flow_Young\Desktop\srtp工程\JEO\DeepSets\outputs\models\tau_0.90.pth

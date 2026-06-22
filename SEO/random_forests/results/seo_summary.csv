@@ -1,0 +1,10 @@
+tau,total_cost,avg_cost,daily_cost_path
+0.5,3459.0,8.625935162094763,c:\Users\Flow_Young\Desktop\srtp工程\SEO\random_forests\results\seo_daily_cost_tau_0.50.csv
+0.55,3323.7999999999997,8.288778054862842,c:\Users\Flow_Young\Desktop\srtp工程\SEO\random_forests\results\seo_daily_cost_tau_0.55.csv
+0.6,3151.2,7.858354114713216,c:\Users\Flow_Young\Desktop\srtp工程\SEO\random_forests\results\seo_daily_cost_tau_0.60.csv
+0.65,2951.8999999999996,7.361346633416458,c:\Users\Flow_Young\Desktop\srtp工程\SEO\random_forests\results\seo_daily_cost_tau_0.65.csv
+0.7,2705.6000000000004,6.74713216957606,c:\Users\Flow_Young\Desktop\srtp工程\SEO\random_forests\results\seo_daily_cost_tau_0.70.csv
+0.75,2496.0,6.224438902743142,c:\Users\Flow_Young\Desktop\srtp工程\SEO\random_forests\results\seo_daily_cost_tau_0.75.csv
+0.8,2331.3999999999996,5.813965087281795,c:\Users\Flow_Young\Desktop\srtp工程\SEO\random_forests\results\seo_daily_cost_tau_0.80.csv
+0.85,2182.75,5.443266832917706,c:\Users\Flow_Young\Desktop\srtp工程\SEO\random_forests\results\seo_daily_cost_tau_0.85.csv
+0.9,2094.0999999999995,5.222194513715709,c:\Users\Flow_Young\Desktop\srtp工程\SEO\random_forests\results\seo_daily_cost_tau_0.90.csv

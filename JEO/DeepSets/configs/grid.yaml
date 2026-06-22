@@ -1,0 +1,44 @@
+# ==========================================================
+# Grid Search Config for DeepSets-Newsvendor (τ version)
+# ==========================================================
+
+
+# Encoder Φ hidden layers
+phi_space:
+  - [64, 64]
+  - [128, 64]
+  - [128, 128]
+
+# DeepSets latent dimension
+hidden_dim_space:
+  - 64
+  - 128
+
+# Decoder ρ hidden layers
+rho_space:
+  - [32, 16]
+  - [64, 32]
+
+# Pooling strategies
+pooling_space:
+  # - "sum"
+  - "sum_sqrt_n"
+  # - "mean"  
+
+# Training loss types
+loss_space:
+  # - "hard"
+  - "smooth"
+
+# Learning rate
+lr_space:
+  - 0.001
+  - 0.0005
+
+batch_space:
+  - 8
+  - 16
+
+# Meta config
+epochs: 30
+patience: 8

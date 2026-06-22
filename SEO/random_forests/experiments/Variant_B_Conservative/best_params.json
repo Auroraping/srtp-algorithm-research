@@ -1,0 +1,12 @@
+{
+    "experiment_id": "Variant_B_Conservative",
+    "scoring_metric": "accuracy",
+    "best_score": 0.8784087431693989,
+    "class_weight": "None",
+    "best_params": {
+        "max_depth": 20,
+        "min_samples_leaf": 2,
+        "min_samples_split": 5,
+        "n_estimators": 200
+    }
+}

@@ -1,0 +1,7 @@
+tau,total_cost,avg_cost,avg_shortage,avg_holding,file_path
+0.5,2986.0,7.446384039900249,1.5698254364089776,5.876558603491272,\\10.196.44.244\data-driven\SEO\random_forests\experiments\Variant_C_Calibrated\results\seo_daily_cost_tau_0.50.csv
+0.7,3843.1000000000004,9.583790523690775,1.237655860349127,8.346134663341646,\\10.196.44.244\data-driven\SEO\random_forests\experiments\Variant_C_Calibrated\results\seo_daily_cost_tau_0.70.csv
+0.75,3758.75,9.373441396508728,1.0960099750623442,8.277431421446384,\\10.196.44.244\data-driven\SEO\random_forests\experiments\Variant_C_Calibrated\results\seo_daily_cost_tau_0.75.csv
+0.8,3376.1999999999994,8.419451371571071,0.9276807980049875,7.491770573566083,\\10.196.44.244\data-driven\SEO\random_forests\experiments\Variant_C_Calibrated\results\seo_daily_cost_tau_0.80.csv
+0.85,2788.05,6.952743142144639,0.7567331670822943,6.196009975062345,\\10.196.44.244\data-driven\SEO\random_forests\experiments\Variant_C_Calibrated\results\seo_daily_cost_tau_0.85.csv
+0.9,2132.4999999999995,5.31795511221945,0.5408977556109725,4.777057356608478,\\10.196.44.244\data-driven\SEO\random_forests\experiments\Variant_C_Calibrated\results\seo_daily_cost_tau_0.90.csv

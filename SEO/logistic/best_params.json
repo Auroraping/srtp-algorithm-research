@@ -1,0 +1,5 @@
+{
+    "clf__C": 10,
+    "clf__class_weight": "balanced",
+    "clf__solver": "liblinear"
+}

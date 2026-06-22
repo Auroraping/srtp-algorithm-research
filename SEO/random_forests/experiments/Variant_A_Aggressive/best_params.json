@@ -1,0 +1,12 @@
+{
+    "experiment_id": "Variant_A_Aggressive",
+    "scoring_metric": "roc_auc",
+    "best_score": 0.9227784064548749,
+    "class_weight": "balanced",
+    "best_params": {
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "min_samples_split": 5,
+        "n_estimators": 200
+    }
+}

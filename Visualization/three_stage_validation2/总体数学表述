@@ -1,0 +1,261 @@
+行，那我就把这条 **三阶段误差放大链路** 用一套干净的数学形式写出来，方便你直接塞进论文（正文 + 附录都能用）。
+
+我会按“设定 → Stage1 → Stage2 → Stage3 → 一行总公式”来写。
+
+---
+
+## 0. 基本设定（单日视角）
+
+固定某一天（省略下标 (t)），日需求的真实生成过程是：
+
+[
+D = \sum_{j=1}^n w_j Z_j,\qquad Z_j \sim \mathrm{Bernoulli}(p_j),\ \text{相互独立}
+]
+
+SEO 使用申请级概率预测器给出：
+
+[
+\hat p_j = p_j + \varepsilon_j,\qquad j=1,\dots,n,
+]
+
+并在“加权泊松二项”假设下构造预测分布：
+
+[
+\hat D = \sum_{j=1}^n w_j \hat Z_j,\qquad
+\hat Z_j \sim \mathrm{Bernoulli}(\hat p_j),\ \text{相互独立}.
+]
+
+关键量：
+
+* **申请级概率误差**：(\varepsilon_j = \hat p_j - p_j)
+* **日级真实均值**：(\mu := \mathbb{E}[D] = \sum_j w_j p_j)
+* **日级预测均值**：(\hat\mu := \mathbb{E}[\hat D] = \sum_j w_j \hat p_j)
+* **日级真实方差**：(\sigma^2 := \mathrm{Var}(D) = \sum_j w_j^2 p_j(1-p_j))
+* **日级预测方差**：(\hat\sigma^2 := \mathrm{Var}(\hat D) = \sum_j w_j^2 \hat p_j(1-\hat p_j))
+
+定义均值 / 标准差偏移：
+
+[
+\Delta\mu := \hat\mu - \mu,\qquad
+\Delta\sigma^2 := \hat\sigma^2 - \sigma^2,\qquad
+\Delta\sigma := \hat\sigma - \sigma.
+]
+
+---
+
+## 1. Stage 1：申请级概率高估 → 日级发血率偏差
+
+**假设 1（系统性高估）**
+在不平衡场景 + 特定预测器（如 RF + class_weight="balanced"）下，存在轻微但系统性的概率高估：
+
+[
+\mathbb{E}[\varepsilon_j] = \bar\varepsilon > 0,\qquad |\varepsilon_j|\le \varepsilon_{\max},\quad \hat p_j\in(0,1).
+]
+
+**日级“发血率”**可以写成（真实 / 预测）：
+
+[
+r^{\text{true}}
+= \frac{\mathbb{E}[D]}{\sum_j w_j}
+= \frac{\sum_j w_j p_j}{\sum_j w_j},\qquad
+r^{\text{pred}}
+= \frac{\mathbb{E}[\hat D]}{\sum_j w_j}
+= \frac{\sum_j w_j \hat p_j}{\sum_j w_j}.
+]
+
+因此日级发血率偏差：
+
+[
+r^{\text{pred}} - r^{\text{true}}
+= \frac{\sum_j w_j ( \hat p_j - p_j)}{\sum_j w_j}
+= \frac{\sum_j w_j \varepsilon_j}{\sum_j w_j}.
+]
+
+在 (w_j) 与 (\varepsilon_j) 独立、(\mathbb{E}[\varepsilon_j]=\bar\varepsilon>0) 时，
+
+[
+\mathbb{E}\big[r^{\text{pred}} - r^{\text{true}}\big]
+= \bar\varepsilon > 0.
+]
+
+> **Stage 1 数学化**：
+> 概率预测器的轻微正偏 (\varepsilon_j>0) 在日级上表现为**发血率的系统性高估**
+> [
+> \mathbb{E}[r^{\text{pred}} - r^{\text{true}}] \approx \bar\varepsilon > 0.
+> ]
+
+---
+
+## 2. Stage 2：概率误差 → 日级均值右移 & 方差膨胀
+
+### 2.1 均值偏移 (\Delta\mu)
+
+直接展开：
+
+[
+\Delta\mu = \hat\mu - \mu
+= \sum_{j=1}^n w_j \hat p_j - \sum_{j=1}^n w_j p_j
+= \sum_{j=1}^n w_j \varepsilon_j.
+]
+
+若假设 (w_j) 与 (\varepsilon_j) 独立，且 (\mathbb{E}[\varepsilon_j]=\bar\varepsilon)，则
+
+[
+\mathbb{E}[\Delta\mu]
+= \sum_j w_j,\mathbb{E}[\varepsilon_j]
+= \bar\varepsilon\cdot \underbrace{\sum_j w_j}*{=:W*{\text{tot}}}.
+]
+
+由于 (W_{\text{tot}}) 在医院场景中通常是几十到上百单位，哪怕 (\bar\varepsilon) 只有 0.05–0.1，也会把 **“申请级 5–10% 的轻微高估”放大成“日级 5–10 单位的均值偏移”**。
+
+> **Stage 2（均值部分）**：
+> [
+> \Delta\mu = \sum_j w_j\varepsilon_j,\qquad
+> \mathbb{E}[\Delta\mu] = \bar\varepsilon\cdot W_{\text{tot}} > 0.
+> ]
+
+### 2.2 方差偏移 (\Delta\sigma^2)
+
+对每个项：
+
+[
+\mathrm{Var}\left(w_j Z_j\right) = w_j^2 p_j(1-p_j),\quad
+\mathrm{Var}\left(w_j \hat Z_j\right) = w_j^2 \hat p_j(1-\hat p_j).
+]
+
+两者差值：
+
+[
+\begin{aligned}
+\Delta\sigma^2
+&= \sum_{j=1}^n w_j^2\big[\hat p_j(1-\hat p_j) - p_j(1-p_j)\big] \
+&= \sum_{j=1}^n w_j^2\big[(p_j+\varepsilon_j)(1-p_j-\varepsilon_j) - p_j(1-p_j)\big] \
+&= \sum_{j=1}^n w_j^2\big[(1-2p_j)\varepsilon_j - \varepsilon_j^2\big].
+\end{aligned}
+]
+
+在你的典型设定下：
+
+* 类不平衡：大部分 (p_j \in (0,0.3))，因此 (1-2p_j \approx 1 > 0)；
+* 概率轻微高估：(\varepsilon_j>0)、(\varepsilon_j^2) 很小。
+
+于是每一项
+
+[
+(1-2p_j)\varepsilon_j - \varepsilon_j^2 \approx \varepsilon_j - \varepsilon_j^2 > 0,
+]
+
+于是整体
+
+[
+\Delta\sigma^2 \gtrsim \sum_j w_j^2\varepsilon_j > 0
+\quad\Rightarrow\quad
+\Delta\sigma > 0.
+]
+
+> **Stage 2（方差部分）**：
+> 在“不平衡 + 概率高估”的组合下，预测分布不仅**均值右移**（(\Delta\mu>0)），而且**方差变大**（(\Delta\sigma>0)）。
+
+---
+
+## 3. Stage 3：均值 & 方差偏移 → 分位数偏差随 τ 放大
+
+现在接上你想要的分位数偏差形式。
+
+假定在日级上中心极限定理成立，真实需求和预测需求可以用正态近似：
+
+[
+D \approx \mathcal{N}(\mu, \sigma^2),\qquad
+\hat D \approx \mathcal{N}(\mu + \Delta\mu,\ (\sigma + \Delta\sigma)^2),
+]
+
+其中 (\Delta\mu>0, \Delta\sigma>0) 来自 Stage 2。
+
+记真实分布的 (\tau)-分位数为：
+
+[
+q_\tau^* := F_D^{-1}(\tau),\qquad
+\hat q_\tau := F_{\hat D}^{-1}(\tau).
+]
+
+在正态近似下，有：
+
+[
+q_\tau^* \approx \mu + \sigma z_\tau,\qquad
+\hat q_\tau \approx \mu + \Delta\mu + (\sigma+\Delta\sigma),z_\tau,
+]
+
+其中 (z_\tau := \Phi^{-1}(\tau)) 是标准正态的 (\tau)-分位数。
+
+两者差：
+
+[
+\begin{aligned}
+\hat q_\tau - q_\tau^*
+&\approx \big[\mu + \Delta\mu + (\sigma+\Delta\sigma)z_\tau\big]
+- \big[\mu + \sigma z_\tau\big]\
+&= \Delta\mu + z_\tau \Delta\sigma.
+\end{aligned}
+]
+
+这就是你代码里最后回归的那条公式：
+
+> [
+> \boxed{
+> \mathrm{Bias}*\tau
+> := \mathbb{E}[\hat q*\tau - q_\tau^*]
+> \approx \Delta\mu + z_\tau \Delta\sigma
+> }
+> ]
+
+注意几点：
+
+1. (z_\tau) 随 (\tau) 单调增加（(z_{0.5}=0, z_{0.9}\approx 1.28, z_{0.95}\approx 1.65)）。
+
+2. 在 (\Delta\mu>0,\Delta\sigma>0) 时，(\hat q_\tau - q_\tau^*) 随 (\tau) 单调增大：
+
+   [
+   \frac{\partial}{\partial\tau}(\hat q_\tau - q_\tau^*)
+   \approx \frac{\partial z_\tau}{\partial\tau}\Delta\sigma
+   = \frac{1}{\phi(z_\tau)}\Delta\sigma > 0.
+   ]
+
+3. 高 (\tau) 区域偏差被 (z_\tau) 成倍放大，因此你在实验里看到：
+
+   * τ=0.5 时 RF-SEO 偏差还凑合；
+   * τ=0.9 时 mean bias、成本、Prescriptive Power 直接炸裂。
+
+> **Stage 3 总结**：
+> **一旦预测分布在均值和标准差上都出现正偏，分位数偏差会沿着 (\tau) 方向被线性放大，斜率正比于 (\Delta\sigma)，这就是高风险（高 τ）场景下 SEO 特别脆弱的数学原因。**
+
+---
+
+## 4. 把三段链路压成一条公式链
+
+你原来的 narrative：
+
+[
+\underbrace{\varepsilon_j>0}*{\text{Stage 1：概率高估}}
+;\Longrightarrow;
+\underbrace{\Delta\mu = \sum_j w_j\varepsilon_j > 0,\ \Delta\sigma>0}*{\text{Stage 2：均值右移 + 方差膨胀}}
+;\Longrightarrow;
+\underbrace{\mathrm{Bias}*\tau \approx \Delta\mu + z*\tau\Delta\sigma}_{\text{Stage 3：高 }\tau\text{ 偏差爆炸}}
+]
+
+如果你要在论文里用一句“compact version”，可以直接写成：
+
+[
+\boxed{
+\varepsilon_j>0
+;\Rightarrow;
+\Delta\mu = \sum_j w_j\varepsilon_j>0,\ \Delta\sigma>0
+;\Rightarrow;
+\mathrm{Bias}*\tau
+:= \mathbb{E}[\hat q*\tau - q_\tau^*]
+\approx \Delta\mu + z_\tau\Delta\sigma,\ \text{随 }\tau\text{ 单调增大}.
+}
+]
+
+---
+
+如果你接下来想要，我可以帮你再补一段 **“把 Bias_τ 和 newsvendor 成本 regret 连起来”** 的形式（即 (\Delta C(\tau) \lesssim |\Delta\mu + z_\tau\Delta\sigma|) 那种），那一段可以直接放在“误差放大 → 成本后果”小节里。

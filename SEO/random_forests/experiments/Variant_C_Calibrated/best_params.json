@@ -1,0 +1,12 @@
+{
+    "experiment_id": "Variant_C_Calibrated",
+    "scoring_metric": "neg_brier_score",
+    "best_score": -0.07986555558083157,
+    "class_weight": "None",
+    "best_params": {
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "min_samples_split": 5,
+        "n_estimators": 200
+    }
+}

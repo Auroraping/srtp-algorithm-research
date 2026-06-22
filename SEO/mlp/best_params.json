@@ -1,0 +1,8 @@
+{
+    "clf__activation": "tanh",
+    "clf__alpha": 0.0001,
+    "clf__hidden_layer_sizes": [
+        256
+    ],
+    "clf__learning_rate_init": 0.0001
+}

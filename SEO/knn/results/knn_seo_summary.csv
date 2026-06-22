@@ -1,0 +1,10 @@
+tau,total_cost,avg_cost,daily_cost_path
+0.5,3341.5,8.33291770573566,c:\Users\Flow_Young\Desktop\srtp工程\SEO\knn\results\knn_seo_daily_cost_tau_0.50.csv
+0.55,3252.0,8.109725685785536,c:\Users\Flow_Young\Desktop\srtp工程\SEO\knn\results\knn_seo_daily_cost_tau_0.55.csv
+0.6,3133.6000000000004,7.814463840399004,c:\Users\Flow_Young\Desktop\srtp工程\SEO\knn\results\knn_seo_daily_cost_tau_0.60.csv
+0.65,2959.85,7.381172069825436,c:\Users\Flow_Young\Desktop\srtp工程\SEO\knn\results\knn_seo_daily_cost_tau_0.65.csv
+0.7,2770.5,6.9089775561097255,c:\Users\Flow_Young\Desktop\srtp工程\SEO\knn\results\knn_seo_daily_cost_tau_0.70.csv
+0.75,2527.5,6.302992518703242,c:\Users\Flow_Young\Desktop\srtp工程\SEO\knn\results\knn_seo_daily_cost_tau_0.75.csv
+0.8,2234.5999999999995,5.572568578553614,c:\Users\Flow_Young\Desktop\srtp工程\SEO\knn\results\knn_seo_daily_cost_tau_0.80.csv
+0.85,1856.9,4.630673316708229,c:\Users\Flow_Young\Desktop\srtp工程\SEO\knn\results\knn_seo_daily_cost_tau_0.85.csv
+0.9,1406.1999999999998,3.506733167082294,c:\Users\Flow_Young\Desktop\srtp工程\SEO\knn\results\knn_seo_daily_cost_tau_0.90.csv

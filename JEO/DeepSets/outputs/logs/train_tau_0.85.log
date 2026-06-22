@@ -1,0 +1,114 @@
+
+================= Training Start =================
+Saving best model to: \\10.196.187.242\data-driven\JEO\DeepSets\outputs\models\tau_0.85.pth
+
+Logging to: \\10.196.187.242\data-driven\JEO\DeepSets\outputs\logs\train_tau_0.85.log
+Epoch 001 | Train Loss = 37.1236 | Val Loss = 22.0117
+>>> New Best Model Saved!  (Val=22.0117)
+Epoch 002 | Train Loss = 9.4855 | Val Loss = 16.8284
+>>> New Best Model Saved!  (Val=16.8284)
+Epoch 003 | Train Loss = 7.0421 | Val Loss = 4.5553
+>>> New Best Model Saved!  (Val=4.5553)
+Epoch 004 | Train Loss = 9.6385 | Val Loss = 16.6615
+>>> No improvement [1/8]
+Epoch 005 | Train Loss = 9.3590 | Val Loss = 5.8162
+>>> No improvement [2/8]
+Epoch 006 | Train Loss = 7.2231 | Val Loss = 3.8735
+>>> New Best Model Saved!  (Val=3.8735)
+Epoch 007 | Train Loss = 5.8823 | Val Loss = 4.3990
+>>> No improvement [1/8]
+Epoch 008 | Train Loss = 5.2999 | Val Loss = 5.6990
+>>> No improvement [2/8]
+Epoch 009 | Train Loss = 5.6160 | Val Loss = 6.8755
+>>> No improvement [3/8]
+Epoch 010 | Train Loss = 5.9434 | Val Loss = 9.7501
+>>> No improvement [4/8]
+Epoch 011 | Train Loss = 4.4262 | Val Loss = 10.3632
+>>> No improvement [5/8]
+Epoch 012 | Train Loss = 5.2839 | Val Loss = 4.3412
+>>> No improvement [6/8]
+Epoch 013 | Train Loss = 5.9280 | Val Loss = 3.4750
+>>> New Best Model Saved!  (Val=3.4750)
+Epoch 014 | Train Loss = 5.4118 | Val Loss = 3.6280
+>>> No improvement [1/8]
+Epoch 015 | Train Loss = 5.0160 | Val Loss = 3.5759
+>>> No improvement [2/8]
+Epoch 016 | Train Loss = 4.5450 | Val Loss = 3.4882
+>>> No improvement [3/8]
+Epoch 017 | Train Loss = 4.8822 | Val Loss = 3.4166
+>>> New Best Model Saved!  (Val=3.4166)
+Epoch 018 | Train Loss = 4.8545 | Val Loss = 4.8698
+>>> No improvement [1/8]
+Epoch 019 | Train Loss = 4.6365 | Val Loss = 5.0653
+>>> No improvement [2/8]
+Epoch 020 | Train Loss = 4.5898 | Val Loss = 3.7811
+>>> No improvement [3/8]
+Epoch 021 | Train Loss = 4.4867 | Val Loss = 3.7725
+>>> No improvement [4/8]
+Epoch 022 | Train Loss = 5.0147 | Val Loss = 7.4842
+>>> No improvement [5/8]
+Epoch 023 | Train Loss = 4.9480 | Val Loss = 3.9481
+>>> No improvement [6/8]
+Epoch 024 | Train Loss = 4.8150 | Val Loss = 4.5429
+>>> No improvement [7/8]
+Epoch 025 | Train Loss = 4.1356 | Val Loss = 4.1341
+>>> No improvement [8/8]
+
+>>> Early Stopping Triggered!
+
+>>> Loading Best Model from \\10.196.187.242\data-driven\JEO\DeepSets\outputs\models\tau_0.85.pth ...
+>>> Best Model Loaded Successfully!
+================= Training Finished =================
+
+
+================= Training Start =================
+Saving best model to: c:\Users\Flow_Young\Desktop\srtp工程\JEO\DeepSets\outputs\models\tau_0.85.pth
+
+Logging to: c:\Users\Flow_Young\Desktop\srtp工程\JEO\DeepSets\outputs\logs\train_tau_0.85.log
+Epoch 001 | Train Loss = 19.6515 | Val Loss = 18.1065
+>>> New Best Model Saved!  (Val=18.1065)
+Epoch 002 | Train Loss = 13.6452 | Val Loss = 5.1754
+>>> New Best Model Saved!  (Val=5.1754)
+Epoch 003 | Train Loss = 14.0203 | Val Loss = 11.0146
+>>> No improvement [1/8]
+Epoch 004 | Train Loss = 5.8071 | Val Loss = 4.0979
+>>> New Best Model Saved!  (Val=4.0979)
+Epoch 005 | Train Loss = 8.7020 | Val Loss = 4.4763
+>>> No improvement [1/8]
+Epoch 006 | Train Loss = 6.8541 | Val Loss = 9.7256
+>>> No improvement [2/8]
+Epoch 007 | Train Loss = 5.6736 | Val Loss = 11.4534
+>>> No improvement [3/8]
+Epoch 008 | Train Loss = 6.9392 | Val Loss = 4.8852
+>>> No improvement [4/8]
+Epoch 009 | Train Loss = 7.0125 | Val Loss = 5.5254
+>>> No improvement [5/8]
+Epoch 010 | Train Loss = 4.9830 | Val Loss = 7.6456
+>>> No improvement [6/8]
+Epoch 011 | Train Loss = 4.8361 | Val Loss = 4.2584
+>>> No improvement [7/8]
+Epoch 012 | Train Loss = 4.7709 | Val Loss = 3.4615
+>>> New Best Model Saved!  (Val=3.4615)
+Epoch 013 | Train Loss = 5.7948 | Val Loss = 8.3261
+>>> No improvement [1/8]
+Epoch 014 | Train Loss = 5.2542 | Val Loss = 4.8089
+>>> No improvement [2/8]
+Epoch 015 | Train Loss = 5.0293 | Val Loss = 12.3196
+>>> No improvement [3/8]
+Epoch 016 | Train Loss = 5.9552 | Val Loss = 3.6996
+>>> No improvement [4/8]
+Epoch 017 | Train Loss = 5.6093 | Val Loss = 3.6603
+>>> No improvement [5/8]
+Epoch 018 | Train Loss = 5.1192 | Val Loss = 3.6503
+>>> No improvement [6/8]
+Epoch 019 | Train Loss = 4.6186 | Val Loss = 3.7838
+>>> No improvement [7/8]
+Epoch 020 | Train Loss = 4.8994 | Val Loss = 3.4670
+>>> No improvement [8/8]
+
+>>> Early Stopping Triggered!
+
+>>> Loading Best Model from c:\Users\Flow_Young\Desktop\srtp工程\JEO\DeepSets\outputs\models\tau_0.85.pth ...
+>>> Best Model Loaded Successfully!
+================= Training Finished =================
+
